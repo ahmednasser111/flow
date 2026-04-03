@@ -1,0 +1,15 @@
+/* {backgroundColor:"violet" , margin:10 ,padding:10} */
+.user{
+    background-color: aquamarine;
+    margin: 10px;
+    padding: 10px;
+}
+
+.btn{
+    background-color: yellowgreen;
+}
+.div1{
+    /* margin:0 auto; */
+    text-align: center;
+    /* background-color: aqua; */
+}

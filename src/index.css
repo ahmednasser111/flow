@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --text: #52525b; /* zinc-600 */
+  --text-h: #09090b; /* zinc-950 */
+  --bg: #fafafa; 
+  --bg-card: #ffffff;
+  --bg-muted: #f4f4f5; /* zinc-100 */
+  --border: #f4f4f5; /* zinc-100 */
+  --accent: #6366f1; /* indigo-500 */
+  
+  --sans: 'Inter', system-ui, sans-serif;
+  
+  font-family: var(--sans);
+  background-color: var(--bg);
+  color: var(--text);
+  color-scheme: light dark;
+}
+
+/* Explicit class-based dark mode for the toggle button */
+.dark {
+  --text: #a1a1aa; /* zinc-400 */
+  --text-h: #fafafa; /* zinc-50 */
+  --bg: #09090b; /* zinc-950 */
+  --bg-card: #0c0c0e;
+  --bg-muted: #18181b; /* zinc-900 */
+  --border: #18181b; /* zinc-900 */
+  --accent: #818cf8; /* indigo-400 */
+}
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--text-h);
+  letter-spacing: -0.01em;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* Very subtle button state */
+.btn-clean {
+  @apply transition-opacity duration-200 hover:opacity-75 active:opacity-100;
+}
+
+/* Minimalist separator */
+.separator {
+  @apply h-px w-full bg-zinc-100 dark:bg-zinc-900;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text);
+}
