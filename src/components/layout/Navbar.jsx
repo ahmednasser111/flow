@@ -16,63 +16,71 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="z-50 border-b border-zinc-100 dark:border-zinc-900 bg-[var(--bg)] transition-colors duration-300 sticky top-0">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="flex justify-between h-20 items-center">
+    <nav className="z-50 sticky top-0 w-full border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl transition-all duration-300 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16 items-center">
           {/* Modern Logo Signature */}
-          <Link to="/" className="group flex items-center space-x-0.5">
-            <span className="text-xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 transition-colors">
-              Flow
-            </span>
-            <span className="text-2xl font-black text-indigo-600 group-hover:animate-pulse">
-              .
-            </span>
+          <Link to="/" className="group flex items-center space-x-2 transition-transform duration-200 hover:scale-105">
+            <div className="flex items-baseline">
+              <span className="text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
+                Flow
+              </span>
+              <span className="text-3xl font-black text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-all duration-300">
+                .
+              </span>
+            </div>
+            <div className={`w-2 h-2 rounded-full ${isDark ? 'bg-indigo-400' : 'bg-indigo-600'} group-hover:scale-150 transition-all duration-300`}></div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-12">
+          <div className="hidden lg:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm font-medium transition-colors duration-200 ${
+                className={`relative px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'text-indigo-600 dark:text-indigo-400'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                    ? 'text-white bg-indigo-600 shadow-lg'
+                    : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 }`}
               >
                 {link.name}
+                {isActive(link.path) && (
+                  <div className="absolute inset-0 rounded-lg bg-indigo-600 opacity-10 blur-sm"></div>
+                )}
               </Link>
             ))}
             
-            {/* Minimal Toggle */}
+            {/* Enhanced Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 text-zinc-300 dark:text-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              className="relative p-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-200 hover:scale-110 group"
               aria-label="Toggle theme"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="relative">
                 {isDark ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                  <svg className="w-5 h-5 text-amber-400 group-hover:text-amber-300 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-9m9 4h-9m5.657-5.657a2 2 0 00-2.828 0l-8.486 8.485a7.967 7.967 0 01-1.693 1.014" />
+                  </svg>
                 ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                  <svg className="w-5 h-5 text-indigo-500 group-hover:text-indigo-600 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646 9.003 9.003 0 00-8.354 5.646z" />
+                  </svg>
                 )}
-              </svg>
+                <div className={`absolute inset-0 rounded-full ${isDark ? 'bg-amber-400/20' : 'bg-indigo-500/20'} blur-md group-hover:scale-150 transition-all duration-300`}></div>
+              </div>
             </button>
           </div>
 
-          {/* Mobile Button */}
-          <div className="md:hidden flex items-center">
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 text-zinc-400 dark:text-zinc-500 focus:outline-none"
+              className="p-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200"
+              aria-label="Toggle menu"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {isMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16m-7 6h7" />
-                )}
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
               </svg>
             </button>
           </div>
